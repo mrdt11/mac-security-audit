@@ -2,12 +2,44 @@
 
 import argparse
 import subprocess
+import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
 
 VERSION = "1.0.0"
+def check_python_version():
+    if sys.version_info < (3, 9):
+        print("Error: Python 3.9 or newer is required.")
+        return False
+    return True
 
+def check_dependencies():
+    required_commands = [
+        "/usr/libexec/ApplicationFirewall/socketfilterfw",
+        "fdesetup",
+        "csrutil",
+        "sw_vers"
+    ]
+
+    missing = []
+
+    for command in required_commands:
+        if command.startswith("/"):
+            exists = Path(command).exists()
+        else:
+            exists = shutil.which(command) is not None
+
+        if not exists:
+            missing.append(command)
+
+    if missing:
+        print("Error: Missing required system commands:")
+        for command in missing:
+            print(f"- {command}")
+        return False
+
+    return True
 
 def run_command(command):
     try:
@@ -17,10 +49,16 @@ def run_command(command):
             text=True,
             timeout=15
         )
-        return result.stdout.strip() or result.stderr.strip()
-    except (FileNotFoundError, subprocess.TimeoutExpired) as error:
-        return f"Could not run command: {error}"
 
+        if result.returncode != 0:
+            return f"Command failed: {result.stderr.strip()}"
+
+        return result.stdout.strip()
+
+    except FileNotFoundError:
+        return f"Command not found: {command[0]}"
+    except subprocess.TimeoutExpired:
+        return f"Command timed out: {command[0]}"
 
 def check_firewall():
     result = run_command([
@@ -71,6 +109,12 @@ def main():
     )
 
     args = parser.parse_args()
+    if not check_python_version():
+    	return 2
+
+    if not check_dependencies():
+        return 2
+
 
     if sys.platform != "darwin":
         print("Error: This script only supports macOS.")

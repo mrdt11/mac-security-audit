@@ -15,7 +15,8 @@ class SecurityAuditTests(unittest.TestCase):
     def test_firewall_enabled(self, mock_run):
         mock_run.return_value = Mock(
             stdout="Firewall is enabled. (State = 1)",
-            stderr=""
+            stderr="",
+	    returncode=0
         )
         self.assertEqual(
             check_firewall(),
@@ -26,7 +27,8 @@ class SecurityAuditTests(unittest.TestCase):
     def test_filevault_disabled(self, mock_run):
         mock_run.return_value = Mock(
             stdout="FileVault is Off.",
-            stderr=""
+            stderr="",
+	    returncode=0
         )
         self.assertEqual(
             check_filevault(),
@@ -37,7 +39,8 @@ class SecurityAuditTests(unittest.TestCase):
     def test_sip_enabled(self, mock_run):
         mock_run.return_value = Mock(
             stdout="System Integrity Protection status: enabled.",
-            stderr=""
+            stderr="",
+	    returncode=0
         )
         self.assertEqual(
             check_sip(),
@@ -50,7 +53,7 @@ class SecurityAuditTests(unittest.TestCase):
         mock_run.side_effect = subprocess.TimeoutExpired("test", 15)
 
         result = run_command(["test"])
-        self.assertIn("Could not run command", result)
+        self.assertIn("Command timed out", result)
 
 
 if __name__ == "__main__":

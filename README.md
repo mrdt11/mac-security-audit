@@ -14,14 +14,25 @@ It generates a readable security report.
 
 ## 2. Flowchart
 
-Start → Check operating system → Check Firewall → Check FileVault → Check SIP → Generate report → Save report → End.
+```mermaid
+flowchart TD
+    A[Start] --> B[Check macOS]
+    B --> C[Check Python version]
+    C --> D[Check required commands]
+    D --> E[Check Firewall]
+    E --> F[Check FileVault]
+    F --> G[Check SIP]
+    G --> H[Generate report]
+    H --> I[Save report]
+    I --> J[End]
 
 ## 3. System requirements and installation
 
 Requirements:
 - macOS
-- Python 3
+- Python 3.9 or newer
 - No external Python packages required
+- macOS system commands: fdesetup, csrutil, sw_vers and socketfilterfw
 
 Clone the repository:
 
@@ -63,7 +74,7 @@ Four automated tests currently cover Firewall, FileVault, SIP and command timeou
     [WARNING] FileVault: FileVault is disabled
     [PASS] SIP: System Integrity Protection is enabled
 
-A screenshot of the script running will be added here.
+![Mac Security Audit running in Terminal](security-audit.png)
 
 ## 7. Limitations
 

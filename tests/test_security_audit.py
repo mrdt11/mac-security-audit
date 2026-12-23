@@ -1,4 +1,7 @@
+
+import subprocess
 import unittest
+
 from unittest.mock import patch, Mock
 
 from src.security_audit import (
@@ -16,7 +19,7 @@ class SecurityAuditTests(unittest.TestCase):
         mock_run.return_value = Mock(
             stdout="Firewall is enabled. (State = 1)",
             stderr="",
-	    returncode=0
+            returncode=0
         )
         self.assertEqual(
             check_firewall(),
@@ -28,7 +31,7 @@ class SecurityAuditTests(unittest.TestCase):
         mock_run.return_value = Mock(
             stdout="FileVault is Off.",
             stderr="",
-	    returncode=0
+            returncode=0
         )
         self.assertEqual(
             check_filevault(),
@@ -40,7 +43,7 @@ class SecurityAuditTests(unittest.TestCase):
         mock_run.return_value = Mock(
             stdout="System Integrity Protection status: enabled.",
             stderr="",
-	    returncode=0
+            returncode=0
         )
         self.assertEqual(
             check_sip(),
@@ -49,11 +52,34 @@ class SecurityAuditTests(unittest.TestCase):
 
     @patch("src.security_audit.subprocess.run")
     def test_command_timeout(self, mock_run):
-        import subprocess
         mock_run.side_effect = subprocess.TimeoutExpired("test", 15)
-
         result = run_command(["test"])
         self.assertIn("Command timed out", result)
+
+    @patch("src.security_audit.subprocess.run")
+    def test_command_not_found(self, mock_run):
+        mock_run.side_effect = FileNotFoundError
+        result = run_command(["missing-command"])
+        self.assertIn("Command not found", result)
+
+    @patch("src.security_audit.subprocess.run")
+    def test_command_returns_error(self, mock_run):
+        mock_run.return_value = Mock(
+            stdout="",
+            stderr="Permission denied",
+            returncode=1
+        )
+        result = run_command(["test"])
+        self.assertIn("Command failed", result)
+
+    @patch("src.security_audit.subprocess.run")
+    def test_command_success(self, mock_run):
+        mock_run.return_value = Mock(
+            stdout="Test successful",
+            stderr="",
+            returncode=0
+        )
+        self.assertEqual(run_command(["test"]), "Test successful")
 
 
 if __name__ == "__main__":

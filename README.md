@@ -25,6 +25,7 @@ flowchart TD
     G --> H[Generate report]
     H --> I[Save report]
     I --> J[End]
+```
 
 ## 3. System requirements and installation
 

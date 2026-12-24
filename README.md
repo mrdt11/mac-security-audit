@@ -59,15 +59,32 @@ Examples:
     python3 src/security_audit.py --version
     python3 src/security_audit.py --output reports/my-report.txt
 
-## 5. Testing
+## 5. Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | All security checks returned `PASS` |
+| 1 | At least one security check returned `WARNING` or `UNKNOWN` |
+| 2 | Execution error: unsupported OS, Python older than 3.9, missing required system commands, or failure to save the report |
+
+Example in a shell script:
+
+    python3 src/security_audit.py
+    case $? in
+      0) echo "All checks passed" ;;
+      1) echo "Review the audit report" ;;
+      2) echo "Audit could not run" ;;
+    esac
+
+## 6. Testing
 
 Run automated tests:
 
     python3 -m unittest discover -s tests -v
 
-Four automated tests currently cover Firewall, FileVault, SIP and command timeout handling.
+Automated tests cover Firewall, FileVault, SIP, command timeout handling and all exit-code scenarios.
 
-## 6. Example output
+## 7. Example output
 
     MAC SECURITY AUDIT
     [PASS] Firewall: Firewall is enabled
@@ -76,7 +93,7 @@ Four automated tests currently cover Firewall, FileVault, SIP and command timeou
 
 ![Mac Security Audit running in Terminal](security-audit.png)
 
-## 7. Limitations
+## 8. Limitations
 
 This tool is designed specifically for macOS.
 

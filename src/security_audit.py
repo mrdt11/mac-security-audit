@@ -8,6 +8,12 @@ from datetime import datetime
 from pathlib import Path
 
 VERSION = "1.0.0"
+
+EXIT_OK = 0
+EXIT_CHECK_ISSUES = 1
+EXIT_EXECUTION_ERROR = 2
+
+
 def check_python_version():
     if sys.version_info < (3, 9):
         print("Error: Python 3.9 or newer is required.")
@@ -93,6 +99,14 @@ def check_sip():
     return "UNKNOWN", result
 
 
+def get_exit_code(checks):
+    """Return an issue exit code if any check is WARNING or UNKNOWN."""
+    for _, (status, _) in checks:
+        if status in ("WARNING", "UNKNOWN"):
+            return EXIT_CHECK_ISSUES
+    return EXIT_OK
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Basic macOS security audit tool."
@@ -109,16 +123,16 @@ def main():
     )
 
     args = parser.parse_args()
-    if not check_python_version():
-    	return 2
-
-    if not check_dependencies():
-        return 2
-
 
     if sys.platform != "darwin":
         print("Error: This script only supports macOS.")
-        return 2
+        return EXIT_EXECUTION_ERROR
+
+    if not check_python_version():
+        return EXIT_EXECUTION_ERROR
+
+    if not check_dependencies():
+        return EXIT_EXECUTION_ERROR
 
     checks = [
         ("Firewall", check_firewall()),
@@ -146,9 +160,9 @@ def main():
         print(f"\nReport saved to: {output_path}")
     except OSError as error:
         print(f"Error: Could not save report: {error}")
-        return 1
+        return EXIT_EXECUTION_ERROR
 
-    return 0
+    return get_exit_code(checks)
 
 
 if __name__ == "__main__":

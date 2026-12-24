@@ -28,22 +28,30 @@ flowchart TD
 
 ## 3. System requirements and installation
 
+**Supported operating system: macOS only.**
+
+This tool is designed specifically for macOS and is not supported on Windows or Linux.
+
 Requirements:
 - macOS
 - Python 3.9 or newer
 - No external Python packages required
-- macOS system commands: fdesetup, csrutil, sw_vers and socketfilterfw
+- macOS system commands: `fdesetup`, `csrutil`, `sw_vers` and `socketfilterfw`
 
 Clone the repository:
 
-    git clone https://github.com/mrdt11/mac-security-audit.git
-    cd mac-security-audit
+```bash
+git clone https://github.com/mrdt11/mac-security-audit.git
+cd mac-security-audit
+```
 
 Run the script:
 
-    python3 src/security_audit.py
+```bash
+python3 src/security_audit.py
+```
 
-Default report location: reports/security-audit.txt
+Default report location: `reports/security-audit.txt`.
 
 ## 4. Flags and options
 

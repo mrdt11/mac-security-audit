@@ -109,15 +109,14 @@ def main():
     )
 
     args = parser.parse_args()
-    if not check_python_version():
-    	return 2
-
-    if not check_dependencies():
-        return 2
-
-
     if sys.platform != "darwin":
         print("Error: This script only supports macOS.")
+        return 2
+
+    if not check_python_version():
+        return 2
+
+    if not check_dependencies():
         return 2
 
     checks = [

@@ -6,6 +6,7 @@ from src.security_audit import (
     check_filevault,
     check_sip,
     run_command,
+    main,
 )
 
 
@@ -34,6 +35,17 @@ class SecurityAuditTests(unittest.TestCase):
             check_filevault(),
             ("WARNING", "FileVault is disabled")
         )
+
+    def test_linux_is_checked_before_dependencies(self):
+        with patch("src.security_audit.sys.platform", "linux"), \
+             patch("src.security_audit.check_dependencies") as mock_dependencies, \
+             patch("src.security_audit.check_python_version") as mock_python, \
+             patch("sys.argv", ["security_audit"]):
+
+            self.assertEqual(main(), 2)
+            mock_dependencies.assert_not_called()
+            mock_python.assert_not_called()
+
 
     @patch("src.security_audit.subprocess.run")
     def test_sip_enabled(self, mock_run):

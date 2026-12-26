@@ -64,17 +64,23 @@ Default report location: `reports/security-audit.txt`.
 
 Examples:
 
-    python3 src/security_audit.py --help
-    python3 src/security_audit.py --version
-    python3 src/security_audit.py --output reports/my-report.txt
+```bash
+python3 src/security_audit.py --help
+python3 src/security_audit.py --version
+python3 src/security_audit.py --output reports/my-report.txt
+```
+
 
 ## 5. Testing
 
 Run automated tests:
 
-    python3 -m unittest discover -s tests -v
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-Four automated tests currently cover Firewall, FileVault, SIP and command timeout handling.
+Eight automated tests cover command handling, timeout handling, Firewall, FileVault, SIP and operating system validation.
+
 
 ## 6. Example output
 

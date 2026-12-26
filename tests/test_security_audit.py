@@ -43,9 +43,11 @@ class SecurityAuditTests(unittest.TestCase):
         with patch("src.security_audit.sys.platform", "linux"), \
              patch("src.security_audit.check_dependencies") as mock_dependencies, \
              patch("src.security_audit.check_python_version") as mock_python, \
+             patch("builtins.print") as mock_print, \
              patch("sys.argv", ["security_audit"]):
 
             self.assertEqual(main(), 2)
+            mock_print.assert_any_call("Error: This script only supports macOS.")
             mock_dependencies.assert_not_called()
             mock_python.assert_not_called()
 

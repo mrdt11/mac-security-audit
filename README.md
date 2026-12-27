@@ -25,25 +25,34 @@ flowchart TD
     G --> H[Generate report]
     H --> I[Save report]
     I --> J[End]
+```
 
 ## 3. System requirements and installation
+
+**Supported operating system: macOS only.**
+
+This tool is designed specifically for macOS and is not supported on Windows or Linux.
 
 Requirements:
 - macOS
 - Python 3.9 or newer
 - No external Python packages required
-- macOS system commands: fdesetup, csrutil, sw_vers and socketfilterfw
+- macOS system commands: `fdesetup`, `csrutil`, `sw_vers` and `socketfilterfw`
 
 Clone the repository:
 
-    git clone https://github.com/mrdt11/mac-security-audit.git
-    cd mac-security-audit
+```bash
+git clone https://github.com/mrdt11/mac-security-audit.git
+cd mac-security-audit
+```
 
 Run the script:
 
-    python3 src/security_audit.py
+```bash
+python3 src/security_audit.py
+```
 
-Default report location: reports/security-audit.txt
+Default report location: `reports/security-audit.txt`.
 
 ## 4. Flags and options
 
@@ -55,9 +64,12 @@ Default report location: reports/security-audit.txt
 
 Examples:
 
-    python3 src/security_audit.py --help
-    python3 src/security_audit.py --version
-    python3 src/security_audit.py --output reports/my-report.txt
+```bash
+python3 src/security_audit.py --help
+python3 src/security_audit.py --version
+python3 src/security_audit.py --output reports/my-report.txt
+```
+
 
 ## 5. Exit codes
 
@@ -80,9 +92,11 @@ Example in a shell script:
 
 Run automated tests:
 
-    python3 -m unittest discover -s tests -v
+```bash
+python3 -m unittest discover -s tests -v
+```
 
-Automated tests cover Firewall, FileVault, SIP, command timeout handling and all exit-code scenarios.
+Automated tests cover command handling, timeout handling, Firewall, FileVault, SIP, operating system validation and exit-code scenarios.
 
 ## 7. Example output
 
